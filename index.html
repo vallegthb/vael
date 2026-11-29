@@ -5,23 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1c1827" />
   <title>VAEL — Beneath a Burning Sky</title>
-  <link rel="preload" as="image" href="image/bg.webp" type="image/webp" fetchpriority="high" />
-  <link rel="preload" as="image" href="image/vael.webp" type="image/webp" fetchpriority="high" />
-  <link rel="preload" as="image" href="image/tittle.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="image/bg-960.webp" type="image/webp"
+        imagesrcset="image/bg-640.webp 640w, image/bg-960.webp 960w, image/bg-1440.webp 1440w, image/bg-2400.webp 2400w, image/bg.webp 3508w"
+        imagesizes="100vw" fetchpriority="high" />
+  <link rel="preload" as="image" href="image/vael-960.webp" type="image/webp"
+        imagesrcset="image/vael-640.webp 640w, image/vael-960.webp 960w, image/vael-1440.webp 1440w, image/vael.webp 3508w"
+        imagesizes="100vw" fetchpriority="high" />
+  <link rel="preload" as="image" href="image/tittle-1080.webp" type="image/webp"
+        imagesrcset="image/tittle-480.webp 480w, image/tittle-720.webp 720w, image/tittle-1080.webp 1080w, image/tittle-1600.webp 1600w"
+        imagesizes="(max-width: 640px) 52vw, (min-width: 1600px) 540px, 48vw" fetchpriority="high" />
   <link rel="stylesheet" href="assets/style.css" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <section class="hero" aria-label="VAEL">
     <picture class="hero__picture">
-      <source srcset="image/bg.webp" type="image/webp" />
+      <source
+        srcset="image/bg-640.webp 640w, image/bg-960.webp 960w, image/bg-1440.webp 1440w, image/bg-2400.webp 2400w, image/bg.webp 3508w"
+        sizes="100vw"
+        type="image/webp" />
       <img class="hero__bg" src="image/bg.png" alt="" width="3508" height="4961" fetchpriority="high" decoding="async" />
     </picture>
     <picture class="hero__picture hero__picture--vael">
-      <source srcset="image/vael.webp" type="image/webp" />
+      <source
+        srcset="image/vael-640.webp 640w, image/vael-960.webp 960w, image/vael-1440.webp 1440w, image/vael.webp 3508w"
+        sizes="100vw"
+        type="image/webp" />
       <img class="hero__vael" src="image/vael.png" alt="" width="3508" height="4961" aria-hidden="true" fetchpriority="high" decoding="async" />
     </picture>
-    <div class="hero__title" role="img" aria-label="VAEL — Beneath a Burning Sky"></div>
+    <picture class="hero__title">
+      <source
+        srcset="image/tittle-480.webp 480w, image/tittle-720.webp 720w, image/tittle-1080.webp 1080w, image/tittle-1600.webp 1600w"
+        sizes="(max-width: 640px) 52vw, (min-width: 1600px) 540px, 48vw"
+        type="image/webp" />
+      <img src="image/tittle.png" alt="VAEL — Beneath a Burning Sky" width="11812" height="11812" fetchpriority="high" decoding="async" />
+    </picture>
     <div class="hero__copy">
       <span class="hero__eyebrow">VAEL Act 1</span>
       <span class="hero__tagline">Beneath a Burning Sky</span>
@@ -52,31 +70,31 @@
 
       <div class="carousel__stage">
         <div class="carousel__card is-active" role="group" aria-label="Foto 1" aria-hidden="false">
-          <picture><source srcset="image/vael.webp" type="image/webp" /><img src="image/vael.png" alt="Foto 1" width="3508" height="4961" decoding="async" draggable="false" /></picture>
+          <picture><source srcset="image/vael-640.webp 640w, image/vael-960.webp 960w, image/vael.webp 3508w" sizes="260px" type="image/webp" /><img src="image/vael.png" alt="Foto 1" width="3508" height="4961" decoding="async" draggable="false" /></picture>
           <div class="carousel__meta"><span class="carousel__title">Foto 01</span><span class="carousel__subtitle">Tim Produksi</span></div>
         </div>
         <div class="carousel__card" role="group" aria-label="Foto 2" aria-hidden="true">
-          <picture><source srcset="image/vael.webp" type="image/webp" /><img src="image/vael.png" alt="Foto 2" width="3508" height="4961" decoding="async" draggable="false" /></picture>
+          <picture><source srcset="image/vael-640.webp 640w, image/vael-960.webp 960w, image/vael.webp 3508w" sizes="260px" type="image/webp" /><img src="image/vael.png" alt="Foto 2" width="3508" height="4961" decoding="async" draggable="false" /></picture>
           <div class="carousel__meta"><span class="carousel__title">Foto 02</span><span class="carousel__subtitle">Tim Produksi</span></div>
         </div>
         <div class="carousel__card" role="group" aria-label="Foto 3" aria-hidden="true">
-          <picture><source srcset="image/vael.webp" type="image/webp" /><img src="image/vael.png" alt="Foto 3" width="3508" height="4961" decoding="async" draggable="false" /></picture>
+          <picture><source srcset="image/vael-640.webp 640w, image/vael-960.webp 960w, image/vael.webp 3508w" sizes="260px" type="image/webp" /><img src="image/vael.png" alt="Foto 3" width="3508" height="4961" decoding="async" draggable="false" /></picture>
           <div class="carousel__meta"><span class="carousel__title">Foto 03</span><span class="carousel__subtitle">Tim Produksi</span></div>
         </div>
         <div class="carousel__card" role="group" aria-label="Foto 4" aria-hidden="true">
-          <picture><source srcset="image/vael.webp" type="image/webp" /><img src="image/vael.png" alt="Foto 4" width="3508" height="4961" decoding="async" draggable="false" /></picture>
+          <picture><source srcset="image/vael-640.webp 640w, image/vael-960.webp 960w, image/vael.webp 3508w" sizes="260px" type="image/webp" /><img src="image/vael.png" alt="Foto 4" width="3508" height="4961" decoding="async" draggable="false" /></picture>
           <div class="carousel__meta"><span class="carousel__title">Foto 04</span><span class="carousel__subtitle">Tim Produksi</span></div>
         </div>
         <div class="carousel__card" role="group" aria-label="Foto 5" aria-hidden="true">
-          <picture><source srcset="image/vael.webp" type="image/webp" /><img src="image/vael.png" alt="Foto 5" width="3508" height="4961" decoding="async" draggable="false" /></picture>
+          <picture><source srcset="image/vael-640.webp 640w, image/vael-960.webp 960w, image/vael.webp 3508w" sizes="260px" type="image/webp" /><img src="image/vael.png" alt="Foto 5" width="3508" height="4961" decoding="async" draggable="false" /></picture>
           <div class="carousel__meta"><span class="carousel__title">Foto 05</span><span class="carousel__subtitle">Tim Produksi</span></div>
         </div>
         <div class="carousel__card" role="group" aria-label="Foto 6" aria-hidden="true">
-          <picture><source srcset="image/vael.webp" type="image/webp" /><img src="image/vael.png" alt="Foto 6" width="3508" height="4961" decoding="async" draggable="false" /></picture>
+          <picture><source srcset="image/vael-640.webp 640w, image/vael-960.webp 960w, image/vael.webp 3508w" sizes="260px" type="image/webp" /><img src="image/vael.png" alt="Foto 6" width="3508" height="4961" decoding="async" draggable="false" /></picture>
           <div class="carousel__meta"><span class="carousel__title">Foto 06</span><span class="carousel__subtitle">Tim Produksi</span></div>
         </div>
         <div class="carousel__card" role="group" aria-label="Foto 7" aria-hidden="true">
-          <picture><source srcset="image/vael.webp" type="image/webp" /><img src="image/vael.png" alt="Foto 7" width="3508" height="4961" decoding="async" draggable="false" /></picture>
+          <picture><source srcset="image/vael-640.webp 640w, image/vael-960.webp 960w, image/vael.webp 3508w" sizes="260px" type="image/webp" /><img src="image/vael.png" alt="Foto 7" width="3508" height="4961" decoding="async" draggable="false" /></picture>
           <div class="carousel__meta"><span class="carousel__title">Foto 07</span><span class="carousel__subtitle">Tim Produksi</span></div>
         </div>
       </div>
@@ -91,7 +109,7 @@
 
   <section class="bg2-section" data-reveal aria-hidden="true">
     <picture>
-      <source srcset="image/bg2.webp" type="image/webp" />
+      <source srcset="image/bg2-540.webp 540w, image/bg2.webp 1080w" sizes="100vw" type="image/webp" />
       <img src="image/bg2.png" alt="" width="1080" height="2160" decoding="async" />
     </picture>
   </section>
