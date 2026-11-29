@@ -35,63 +35,6 @@ img { display: block; max-width: 100%; }
 .hero__picture,
 .bg2-section picture { display: block; width: 100%; }
 
-/* loader saat gambar hero masih dirender */
-.loader {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-  background: var(--bg);
-  transition: opacity .6s var(--ease), visibility .6s;
-}
-
-.loader.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.loader__brand {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.loader__mark {
-  font: 900 clamp(28px, 5vw, 52px) / 1 "Canva Sans", system-ui, sans-serif;
-  font-synthesis: weight;
-  letter-spacing: .38em;
-  -webkit-text-stroke: .8px rgba(247, 247, 247, .5);
-  background: linear-gradient(100deg,
-    #f7f7f7 18%,
-    #4cc9f0 40%,
-    #ffffff 50%,
-    #1f69e0 60%,
-    #f7f7f7 82%);
-  background-size: 200% 100%;
-  background-repeat: no-repeat;
-  background-position: 100% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 14px rgba(76, 201, 240, .38));
-  animation: loaderShine 7s linear infinite;
-  will-change: background-position;
-}
-
-.loader__beneath {
-  color: #f7f7f7;
-  font: 400 clamp(11px, 1.6vw, 16px) / 1.4 "Canva Sans", system-ui, sans-serif;
-  letter-spacing: .32em;
-  text-transform: uppercase;
-}
-
 /* reveal saat scroll */
 .js [data-reveal] {
   opacity: 0;
@@ -581,12 +524,6 @@ img { display: block; max-width: 100%; }
   to { transform: translate(-50%, -50%) scale(.72); opacity: .3; }
 }
 
-@keyframes loaderShine {
-  0%   { background-position: 100% 0; }
-  50%  { background-position: 0% 0; }
-  100% { background-position: 100% 0; }
-}
-
 @keyframes titleIn {
   from { opacity: 0; transform: translate(-50%, 20px) scale(.97); filter: blur(5px); }
   to { opacity: 1; transform: translate(-50%, 0) scale(1); filter: drop-shadow(0 14px 34px rgba(0, 0, 0, .55)); }
@@ -672,6 +609,5 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .hero__bg, .hero__vael, .hero__title, .hero__copy { animation: none; }
   .hero::before { animation: none; }
-  .loader__mark { animation: none; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
 }
