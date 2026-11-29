@@ -32,6 +32,68 @@ body {
 
 img { display: block; max-width: 100%; }
 
+/* loading sederhana: teks + garis progress */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--bg);
+  transition: opacity .4s var(--ease), visibility .4s;
+}
+
+.loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader__label {
+  color: #f7f7f7;
+  font: 400 clamp(11px, 1.6vw, 15px) / 1.4 "Canva Sans", system-ui, sans-serif;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+}
+
+.loader__track {
+  display: block;
+  width: clamp(140px, 30vw, 260px);
+  height: 2px;
+  overflow: hidden;
+  background: rgba(247, 247, 247, .14);
+}
+
+.loader__bar {
+  position: relative;
+  display: block;
+  width: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #4cc9f0;
+  box-shadow: 0 0 12px rgba(76, 201, 240, .7);
+  transition: width .25s var(--ease);
+}
+
+.loader__bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255, 255, 255, .95) 50%,
+    transparent 100%);
+  transform: translateX(-100%);
+  animation: loaderSweep 1.1s linear infinite;
+}
+
+@keyframes loaderSweep {
+  to { transform: translateX(100%); }
+}
+
 .hero__picture,
 .bg2-section picture { display: block; width: 100%; }
 
@@ -98,8 +160,8 @@ img { display: block; max-width: 100%; }
   aspect-ratio: 3508 / 4961;
   pointer-events: none;
   filter: drop-shadow(0 var(--vael-shadow-y) var(--vael-shadow-blur) rgba(0, 0, 0, .45));
-  animation: vaelIn 1.4s var(--ease) 1s both,
-             vaelIdle 3.2s ease-in-out 2.4s infinite alternate;
+  animation: vaelIn .45s var(--ease) both,
+             vaelIdle 3.2s ease-in-out .45s infinite alternate;
 }
 
 .hero__title {
@@ -335,29 +397,41 @@ img { display: block; max-width: 100%; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 18px;
+  gap: 2px;
+  padding: 10px 12px;
   text-align: center;
 }
 
-.carousel__title,
-.carousel__subtitle {
+.carousel__name,
+.carousel__role,
+.carousel__ig {
   max-width: 100%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
-.carousel__title {
+.carousel__name {
   color: #222;
-  font: 600 clamp(17px, 2vw, 20px) / 1.2 "Canva Sans", system-ui, sans-serif;
+  font: 700 clamp(14px, 1.6vw, 17px) / 1.15 "Canva Sans", system-ui, sans-serif;
   letter-spacing: -.01em;
 }
 
-.carousel__subtitle {
-  color: #888;
-  font: 400 15px / 1.2 "Canva Sans", system-ui, sans-serif;
-  letter-spacing: -.01em;
+.carousel__role {
+  color: #666;
+  font: 400 clamp(11px, 1.3vw, 13px) / 1.2 "Canva Sans", system-ui, sans-serif;
+}
+
+.carousel__ig {
+  color: #000;
+  font: 400 clamp(10px, 1.2vw, 12px) / 1.2 "Canva Sans", system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.carousel__ig:hover,
+.carousel__ig:focus-visible {
+  color: #000;
+  text-decoration: underline;
+  outline-color: #000;
 }
 
 .carousel__nav {
@@ -508,7 +582,7 @@ img { display: block; max-width: 100%; }
 @keyframes vaelIn {
   from {
     opacity: 0;
-    filter: blur(5px) drop-shadow(0 var(--vael-shadow-y) var(--vael-shadow-blur) rgba(0, 0, 0, .45));
+    filter: blur(2px) drop-shadow(0 var(--vael-shadow-y) var(--vael-shadow-blur) rgba(0, 0, 0, .45));
   }
   to {
     opacity: 1;
@@ -612,4 +686,6 @@ img { display: block; max-width: 100%; }
   .hero__bg, .hero__vael, .hero__title, .hero__copy { animation: none; }
   .hero::before { animation: none; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .loader__bar { transition: none; }
+  .loader__bar::after { animation: none; }
 }
