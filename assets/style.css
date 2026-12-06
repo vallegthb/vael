@@ -392,6 +392,11 @@ img { display: block; max-width: 100%; }
   user-select: none;
 }
 
+/* Foto Eka sedikit lebih tinggi dari card lainnya */
+.carousel__card--eka img {
+  object-position: center 20%;
+}
+
 .carousel__meta {
   flex: 1;
   display: flex;
